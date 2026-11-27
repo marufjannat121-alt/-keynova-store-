@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYNOVA DIGITAL STORE ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #0c1222;
+      --bg-card: rgba(22, 32, 56, 0.88);
+      --bg-card-hover: rgba(29, 43, 74, 0.96);
+      --bg-input: #0e1629;
+      --border: rgba(148, 163, 184, 0.22);
+      --border-glow: rgba(56, 189, 248, 0.55);
+      --primary: #38bdf8;
+      --primary-bright: #00e5ff;
+      --accent: #f43f5e;
+      --gold: #fbbf24;
+      --green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --bkash: #e2136e;
+      --nagad: #f7941d;
+      --rocket: #9333ea;
+      --whatsapp: #25d366;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(168, 85, 247, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(12, 18, 34, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 15px 20px;
+      text-align: center;
+      box-shadow: 0 4px 30px rgba(0, 229, 255, 0.12);
+    }
+
+    .brand-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .brand-logo span {
+      background: linear-gradient(90deg, #38bdf8, #00e5ff, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.4));
+    }
+
+    .page-view { display: none; flex: 1; animation: fadeSlide 0.3s ease; }
+    .page-view.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero { max-width: 1180px; margin: 0 auto; padding: 34px 20px 16px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 18px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc; font-size: 0.9rem; font-weight: 600; margin-bottom: 12px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 4.2vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #38bdf8, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 20px rgba(56, 189, 248, 0.25));
+    }
+
+    .hero-subtitle { color: var(--text-muted); max-width: 680px; margin: 0 auto 20px; font-size: 1.03rem; }
+
+    .single-note-box {
+      max-width: 760px; margin: 0 auto 6px; border-radius: 16px; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.98rem; font-weight: 600; transition: 0.3s;
+    }
+
+    .single-note-box.normal {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.48); color: #ecfdf5; box-shadow: 0 6px 28px rgba(16, 185, 129, 0.16);
+    }
+
+    .single-note-box.maintenance {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.12));
+      border: 1px solid rgba(251, 191, 36, 0.55); color: #fef3c7; box-shadow: 0 6px 28px rgba(245, 158, 11, 0.18);
+    }
+
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; animation: pulseGlow 1.6s infinite; }
+    .single-note-box.normal .pulse-dot { background: #34d399; box-shadow: 0 0 12px #34d399; }
+    .single-note-box.maintenance .pulse-dot { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+
+    .controls-section { max-width: 1180px; margin: 16px auto 26px; padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+    .search-box { width: 100%; max-width: 500px; margin: 0 auto; }
+    .search-box input {
+      width: 100%; padding: 13px 18px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(22, 32, 56, 0.85); color: #fff; font-family: inherit; font-size: 0.98rem; outline: none; transition: 0.25s;
+    }
+    .search-box input:focus { border-color: var(--primary-bright); box-shadow: 0 0 20px rgba(0, 229, 255, 0.25); }
+
+    .filter-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-card);
+      color: var(--text-muted); font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, #38bdf8, #00e5ff); color: #041524; border-color: transparent;
+      box-shadow: 0 4px 18px rgba(0, 229, 255, 0.35);
+    }
+
+    .products-grid {
+      max-width: 1180px; margin: 0 auto; padding: 0 20px 60px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px;
+    }
+    @media (max-width: 768px) { .products-grid { grid-template-columns: 1fr; } }
+
+    .product-card {
+      background: linear-gradient(155deg, rgba(25, 37, 64, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 20px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.28s ease; position: relative; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .product-card:hover {
+      border-color: var(--border-glow);
+      background: linear-gradient(155deg, rgba(32, 47, 82, 0.96), rgba(18, 28, 52, 0.98));
+      transform: translateY(-4px);
+      box-shadow: 0 16px 38px rgba(0, 229, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .product-card.is-maintenance {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(155deg, rgba(45, 33, 22, 0.92), rgba(22, 20, 32, 0.95));
+    }
+
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .card-title-wrap { display: flex; align-items: center; gap: 13px; }
+    .platform-logo-box {
+      width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid var(--border); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .logo-pc { color: #38bdf8; background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.4); }
+    .logo-ios { color: #ffffff; background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.32); }
+    .logo-android { color: #4ade80; background: rgba(74, 222, 128, 0.16); border-color: rgba(74, 222, 128, 0.4); }
+    .logo-dual { color: #d8b4fe; background: rgba(192, 132, 252, 0.16); border-color: rgba(192, 132, 252, 0.4); }
+    .logo-nonroot { color: #5eead4; background: rgba(45, 212, 191, 0.16); border-color: rgba(45, 212, 191, 0.4); }
+    .logo-root { color: #fda4af; background: rgba(251, 113, 133, 0.16); border-color: rgba(251, 113, 133, 0.4); }
+    .logo-redeem { color: #fde047; background: rgba(251, 191, 36, 0.16); border-color: rgba(251, 191, 36, 0.4); }
+
+    .serial-tag {
+      font-family: 'Orbitron', sans-serif; font-size: 0.78rem; font-weight: 700; color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.16); padding: 2px 9px; border-radius: 6px; display: inline-block; margin-bottom: 4px;
+    }
+    .prod-title { font-size: 1.12rem; font-weight: 700; color: #fff; line-height: 1.3; }
+    .prod-bn { font-size: 0.9rem; color: #cbd5e1; }
+
+    .cat-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(244, 63, 94, 0.15); border: 1px solid rgba(244, 63, 94, 0.35); color: #fda4af; white-space: nowrap;
+    }
+    .maint-pill {
+      font-size: 0.76rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.2); border: 1px solid rgba(251, 191, 36, 0.55); color: #fde047; white-space: nowrap;
+    }
+
+    .pkg-label { font-size: 0.84rem; color: #e2e8f0; font-weight: 600; margin-bottom: 8px; display: block; }
+    .duration-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+    .dur-chip {
+      background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(148, 163, 184, 0.25); color: #e2e8f0; padding: 6px 11px;
+      border-radius: 9px; font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .dur-chip:hover:not(.stock-out) { border-color: var(--primary-bright); color: #fff; }
+    .dur-chip.selected {
+      background: rgba(0, 229, 255, 0.18); border-color: var(--primary-bright); color: #ffffff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.26);
+    }
+    .dur-chip.stock-out {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .card-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto;
+    }
+    .price-box small { display: block; font-size: 0.78rem; color: #cbd5e1; }
+    .price-val { font-size: 1.45rem; font-weight: 800; color: var(--gold); letter-spacing: 0.3px; }
+
+    .buy-btn {
+      flex: 1; max-width: 195px; padding: 11px 16px; border-radius: 11px; border: none;
+      background: linear-gradient(135deg, #38bdf8, #00e5ff); color: #041524;
+      font-family: inherit; font-size: 0.96rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 6px 20px rgba(0, 229, 255, 0.3);
+    }
+    .buy-btn:hover { filter: brightness(1.08); transform: scale(1.02); }
+    .buy-btn.maint-disabled {
+      background: rgba(245, 158, 11, 0.18); color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45); box-shadow: none; cursor: not-allowed;
+    }
+    .buy-btn.stockout-disabled {
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45); box-shadow: none; cursor: not-allowed;
+    }
+
+    .maintenance-screen { display: none; flex: 1; align-items: center; justify-content: center; padding: 40px 20px; }
+    .maintenance-screen.active { display: flex; }
+    .maint-card {
+      max-width: 600px; width: 100%; background: linear-gradient(160deg, rgba(24, 34, 60, 0.95), rgba(15, 23, 42, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 24px; padding: 38px 28px; text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .maint-icon-circle {
+      width: 82px; height: 82px; border-radius: 50%; background: rgba(245, 158, 11, 0.16);
+      border: 2px solid rgba(251, 191, 36, 0.5); display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px; color: var(--gold); animation: spinSlow 8s linear infinite;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .maint-card h2 { font-size: 1.65rem; color: var(--gold); margin-bottom: 10px; }
+    .maint-card p { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 18px; }
+    .maint-eta-badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc; padding: 7px 18px; border-radius: 999px; font-weight: 700; font-size: 0.94rem; margin-bottom: 24px;
+    }
+    .maint-wa-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 12px; background: linear-gradient(135deg, #25d366, #16a34a);
+      color: #fff; font-weight: 700; text-decoration: none;
+    }
+
+    .payment-page-container { max-width: 920px; margin: 28px auto 60px; padding: 0 20px; }
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 11px;
+      background: var(--bg-card); border: 1px solid var(--border); color: #f8fafc;
+      font-family: inherit; font-size: 0.94rem; font-weight: 600; cursor: pointer; margin-bottom: 20px; transition: 0.2s;
+    }
+    .back-btn:hover { border-color: var(--primary-bright); color: var(--primary-bright); }
+
+    .checkout-card {
+      background: linear-gradient(170deg, rgba(24, 35, 62, 0.94), rgba(14, 21, 39, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 24px; padding: 32px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 40px rgba(56, 189, 248, 0.08);
+    }
+    @media (max-width: 640px) { .checkout-card { padding: 20px; } }
+
+    .checkout-heading { text-align: center; margin-bottom: 24px; }
+    .checkout-heading h2 { font-size: 1.62rem; font-weight: 700; color: #fff; margin-bottom: 5px; }
+    .checkout-heading p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 680px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 6px; color: #f1f5f9; }
+    .form-control {
+      width: 100%; padding: 12px 14px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--bg-input); color: #fff; font-family: inherit; font-size: 0.96rem; outline: none; transition: 0.2s;
+    }
+    .form-control:focus { border-color: var(--primary-bright); box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16); }
+
+    .selected-order-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(16, 185, 129, 0.08));
+      border: 1px dashed rgba(56, 189, 248, 0.5); border-radius: 15px; padding: 16px 20px;
+      margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .selected-order-banner strong { color: #7dd3fc; font-size: 1.08rem; display: block; }
+    .selected-order-banner span { color: #e2e8f0; font-size: 0.92rem; }
+    .selected-order-total { font-size: 1.65rem; font-weight: 800; color: var(--gold); }
+
+    .pay-section-label { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 12px; }
+    .wallet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 720px) { .wallet-grid { grid-template-columns: 1fr; } }
+
+    .wallet-card {
+      border-radius: 16px; padding: 16px; cursor: pointer; border: 2px solid var(--border);
+      background: rgba(15, 23, 42, 0.85); transition: 0.25s ease;
+    }
+    .wallet-card.active[data-color="pink"] { border-color: var(--bkash); background: rgba(226, 19, 110, 0.15); box-shadow: 0 8px 26px rgba(226, 19, 110, 0.25); }
+    .wallet-card.active[data-color="orange"] { border-color: var(--nagad); background: rgba(247, 148, 29, 0.15); box-shadow: 0 8px 26px rgba(247, 148, 29, 0.25); }
+    .wallet-card.active[data-color="purple"] { border-color: var(--rocket); background: rgba(147, 51, 234, 0.18); box-shadow: 0 8px 26px rgba(147, 51, 234, 0.28); }
+    .wallet-card.active[data-color="cyan"] { border-color: var(--primary-bright); background: rgba(0, 229, 255, 0.12); }
+
+    .wallet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .wallet-title { font-weight: 700; font-size: 1rem; color: #fff; }
+    .wallet-badge { font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #f1f5f9; font-weight: 600; }
+    .wallet-num-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(0, 0, 0, 0.35); padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .wallet-num { font-family: 'Hind Siliguri', system-ui, sans-serif; font-size: 1.08rem; font-weight: 700; color: #fff; letter-spacing: 0.6px; }
+    .copy-btn {
+      background: #1e293b; color: #fff; border: 1px solid #475569; padding: 5px 11px;
+      border-radius: 7px; font-size: 0.8rem; font-weight: 600; font-family: inherit; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary-bright); color: #000; border-color: var(--primary-bright); }
+
+    .important-notice-card {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(239, 68, 68, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 16px; padding: 18px 20px; margin-bottom: 22px;
+    }
+    .notice-title { font-size: 1.05rem; font-weight: 700; color: #fde047; margin-bottom: 10px; }
+    .notice-list { list-style: none; margin-bottom: 14px; }
+    .notice-list li { color: #fef3c7; font-size: 0.94rem; margin-bottom: 5px; padding-left: 16px; position: relative; }
+    .notice-list li::before { content: "•"; position: absolute; left: 0; color: #fbbf24; font-weight: 800; }
+    .notice-footer-bar {
+      border-top: 1px solid rgba(251, 191, 36, 0.28); padding-top: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.94rem;
+    }
+    .notice-wa { color: #4ade80; font-weight: 700; text-decoration: none; }
+    .notice-thanks { color: #fda4af; font-weight: 600; }
+
+    .wa-ss-reminder {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: #dcfce7;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .submit-order-btn {
+      width: 100%; padding: 15px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #25d366, #16a34a); color: #fff;
+      font-family: inherit; font-size: 1.06rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.25s;
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.3);
+    }
+    .submit-order-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+
+    .support-fab {
+      position: fixed; bottom: 22px; right: 22px; z-index: 900; padding: 12px 18px; border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; font-family: inherit; font-size: 0.94rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 28px rgba(14, 165, 233, 0.45); transition: 0.25s;
+    }
+    .support-fab:hover { transform: translateY(-3px) scale(1.03); }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(6, 10, 20, 0.8); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .admin-modal {
+      background: #131c31; border: 1px solid rgba(148, 163, 184, 0.28); border-radius: 18px;
+      width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+    .admin-header {
+      padding: 16px 22px; border-bottom: 1px solid var(--border); display: flex;
+      align-items: center; justify-content: space-between; background: #19243e; gap: 10px;
+    }
+    .admin-header h3 { font-size: 1.15rem; color: #fff; }
+    .cloud-badge {
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #7dd3fc;
+    }
+    .cloud-badge.connected { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .cloud-badge.error { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .close-btn { background: #1e293b; border: 1px solid #475569; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+    .admin-body { padding: 20px 22px; overflow-y: auto; }
+    .admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .admin-tab-btn {
+      padding: 8px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-input);
+      color: var(--text-muted); font-family: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+    }
+    .admin-tab-btn.active { background: var(--gold); color: #000; border-color: var(--gold); }
+    .admin-pane { display: none; }
+    .admin-pane.active { display: block; }
+    .admin-item-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+
+    .admin-pkg-row {
+      display: grid;
+      grid-template-columns: 1fr 100px 105px 38px;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .admin-pkg-row { grid-template-columns: 1fr 80px; }
+    }
+
+    .stock-toggle-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .stock-toggle-btn.in-stock { background: rgba(16, 185, 129, 0.16); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .stock-toggle-btn.out-stock { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .toggle-switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 12px;
+    }
+    .switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #334155; transition: 0.3s; border-radius: 999px; }
+    .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: 0.3s; border-radius: 50%; }
+    input:checked + .slider { background-color: #f59e0b; }
+    input:checked + .slider:before { transform: translateX(24px); }
+
+    .btn-sm { padding: 7px 14px; border-radius: 8px; border: none; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-save { background: #10b981; color: #022c22; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-add { background: var(--primary-bright); color: #000; }
+    .btn-secondary { background: #334155; color: #fff; }
+
+    .delivery-preview-box {
+      background: #090e1a;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #10b981; color: #022c22; font-weight: 700; padding: 10px 24px;
+      border-radius: 999px; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 24px 20px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: auto;
+      user-select: none;
+    }
+    .secret-admin-trigger { cursor: default; color: inherit; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <a class="brand-logo" onclick="goHomePage()" id="topBrandLogo">👑 <span>KEYNOVA DIGITAL STORE ✨</span></a>
+  </header>
+
+  <section class="maintenance-screen" id="maintenanceScreen">
+    <div class="maint-card">
+      <div class="maint-icon-circle">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        </svg>
+      </div>
+      <h2 id="maintSiteTitle">🛠️ ওয়েবসাইট মেইনটেনেন্স চলছে!</h2>
+      <p id="maintSiteMsg">সার্ভার আপডেট ও প্যানেল মেইনটেনেন্সের কাজ চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার ভিজিট করুন।</p>
+      <div class="maint-eta-badge" id="maintSiteEta">⏳ সম্ভাব্য সময়: ৩০ মিনিট – ১ ঘণ্টা</div>
+      <div>
+        <a href="https://wa.me/8801728592283" target="_blank" class="maint-wa-btn" id="maintWaBtn">📞 জরুরি যোগাযোগ: 01728592283</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="catalogPage" class="page-view active">
+    <section class="hero">
+      <div class="hero-badge" id="heroBadge">🔥 100% Trusted Digital Panel Store</div>
+      <h1 id="heroTitle">KEYNOVA DIGITAL STORE ✨</h1>
+      <p class="hero-subtitle" id="heroSubtitle">আপনার প্রয়োজনীয় প্যানেল ও সময় সিলেক্ট করে অর্ডার বাটনে ক্লিক করুন।</p>
+
+      <div class="single-note-box normal" id="singleNoteBox">
+        <span class="pulse-dot"></span>
+        <span id="singleNoteText">⚡ নোট: পেমেন্ট ভেরিফিকেশনের জন্য ১–২ মিনিট সময় লাগবে। সকল প্যানেল ও সিস্টেম সম্পূর্ণ চালু আছে।</span>
+      </div>
+    </section>
+
+    <section class="controls-section">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 প্যানেলের নাম লিখে খুঁজুন (যেমন: Drip, Phantom, Myth)..." />
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" data-filter="all">সব প্যানেল</button>
+        <button class="filter-btn" data-filter="non-root">Non-Root</button>
+        <button class="filter-btn" data-filter="root">Root</button>
+        <button class="filter-btn" data-filter="ios-android">Android & iOS</button>
+        <button class="filter-btn" data-filter="pc">PC / External</button>
+        <button class="filter-btn" data-filter="redeem">Redeem / Mod</button>
+      </div>
+    </section>
+
+    <main class="products-grid" id="productsGrid"></main>
+  </div>
+
+  <div id="paymentPage" class="page-view">
+    <div class="payment-page-container">
+      <button type="button" class="back-btn" onclick="goHomePage()">⬅️ প্যানেল লিস্টে ফিরে যান</button>
+
+      <div class="checkout-card">
+        <div class="checkout-heading">
+          <h2>💳 PAYMENT METHODS (পেমেন্ট মাধ্যম)</h2>
+          <p>নিচের যেকোনো মাধ্যমে টাকা পাঠিয়ে Transaction ID দিয়ে অর্ডার কনফার্ম করুন।</p>
+        </div>
+
+        <form id="orderForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderProduct">নির্বাচিত প্যানেল</label>
+              <select id="orderProduct" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="orderDuration">সময় / প্যাকেজ (যেমন: ১ ঘণ্টা / ১ দিন)</label>
+              <select id="orderDuration" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="selected-order-banner">
+            <div>
+              <strong id="payPageProdTitle">Product</strong>
+              <span id="payPagePkgLabel">Package</span>
+            </div>
+            <div class="selected-order-total" id="payPageTotalPrice">৳0</div>
+          </div>
+
+          <div class="pay-section-label">💳 পেমেন্ট মাধ্যম সিলেক্ট ও নাম্বার কপি করুন:</div>
+          <div class="wallet-grid" id="walletGrid"></div>
+
+          <div class="important-notice-card">
+            <div class="notice-title" id="noticeTitle">⚠️ IMPORTANT NOTICE (জরুরি সতর্কবার্তা)</div>
+            <ul class="notice-list" id="noticeList"></ul>
+            <div class="notice-footer-bar">
+              <a href="https://wa.me/8801728592283" target="_blank" class="notice-wa" id="noticeWaSupport">📞 WhatsApp Support: 01728592283</a>
+              <span class="notice-thanks" id="noticeThanks">❤️ Thank You for Choosing KEYNOVA DIGITAL STORE!</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName">আপনার নাম (ঐচ্ছিক)</label>
+              <input type="text" id="customerName" class="form-control" placeholder="আপনার নাম লিখুন" />
+            </div>
+            <div class="form-group">
+              <label for="senderNumber">যে নাম্বার থেকে টাকা পাঠিয়েছেন *</label>
+              <input type="tel" id="senderNumber" class="form-control" placeholder="01XXXXXXXXX" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="trxId">Transaction ID (ট্রানজ্যাকশন আইডি) *</label>
+            <input type="text" id="trxId" class="form-control" placeholder="যেমন: BI92X8K4M1" required />
+          </div>
+
+          <div class="wa-ss-reminder">
+            <span style="font-size:1.35rem;">📸</span>
+            <span><strong>নোট:</strong> অর্ডার কনফার্ম করলে সরাসরি আমাদের হোয়াটসঅ্যাপ ওপেন হবে—সেখানে গিয়ে মেসেজটির সাথে <strong>পেমেন্টের স্ক্রিনশটটি অবশ্যই পাঠিয়ে দেবেন</strong>।</span>
+          </div>
+
+          <button type="submit" class="submit-order-btn" id="submitOrderBtn">
+            📩 অর্ডার কনফার্ম করে ডাইরেক্ট হোয়াটসঅ্যাপে পাঠান
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="support-fab" onclick="openSupportModal()">🎧 লাইভ সাপোর্ট</button>
+
+  <div class="modal-overlay" id="supportModal">
+    <div class="admin-modal" style="max-width:460px;">
+      <div class="admin-header">
+        <h3>🎧 KEYNOVA কাস্টমার সাপোর্ট</h3>
+        <button class="close-btn" onclick="closeSupportModal()">✕</button>
+      </div>
+      <div class="admin-body">
+        <div class="admin-item-card" style="margin-bottom:14px;">
+          <strong style="color:#7dd3fc;display:block;margin-bottom:6px;">ℹ️ দ্রুত সাহায্য ও তথ্য:</strong>
+          <p style="font-size:0.9rem;color:#e2e8f0;margin-bottom:6px;">• পেমেন্ট করার পর ১–২ মিনিটের মধ্যে ভেরিফিকেশন সম্পন্ন হয়।</p>
+          <p style="font-size:0.9rem;color:#e2e8f0;">• প্যানেল সেটআপ বা যেকোনো সমস্যায় সরাসরি নিচের হোয়াটসঅ্যাপে মেসেজ দিন।</p>
+        </div>
+
+        <div class="form-group">
+          <label for="supportMsgInput">আপনার সমস্যা বা প্রশ্ন লিখুন</label>
+          <textarea id="supportMsgInput" class="form-control" rows="3" placeholder="যেমন: আমার প্যানেল সেটআপ সম্পর্কে সাহায্য লাগবে..."></textarea>
+        </div>
+
+        <button type="button" class="submit-order-btn" onclick="sendSupportWhatsApp()">
+          💬 হোয়াটসঅ্যাপ সাপোর্টে মেসেজ পাঠান
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="admin-modal" style="max-width:380px;">
+      <div class="admin-header">
+        <h3>🔐 ভেরিফিকেশন</h3>
+        <button class="close-btn" onclick="closeAdminGate()">✕</button>
+      </div>
+      <div class="admin-body">
+        <div class="form-group">
+          <label for="adminPinInput">অ্যাক্সেস পাসওয়ার্ড দিন</label>
+          <input type="password" id="adminPinInput" class="form-control" autocomplete="off" placeholder="••••••••" />
+        </div>
+        <button type="button" class="submit-order-btn" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#000;" onclick="verifyAdminPin()">প্রবেশ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="admin-modal">
+      <div class="admin-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3>⚙️ KEYNOVA কন্ট্রোল প্যানেল</h3>
+          <span class="cloud-badge" id="cloudStatusBadge">☁️ কানেক্ট হচ্ছে...</span>
+        </div>
+        <button class="close-btn" onclick="closeAdminDashboard()">✕</button>
+      </div>
+      <div class="admin-body">
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('general', this)">📝 স্টোর ও নোট</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('maintenance', this)">🛠️ মেইনটেনেন্স</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('payments', this)">💳 বিকাশ/নগদ/রকেট</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('notice', this)">⚠️ সতর্কবার্তা</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('products', this)">📦 প্যানেল ও স্টক</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('delivery', this)">🔑 কী ও ওয়েবসাইট ডেলিভারি</button>
+          <button type="button" class="admin-tab-btn" onclick="switchAdminTab('backup', this)">🔄 ব্যাকআপ</button>
+        </div>
+
+        <div class="admin-pane active" id="tab-general">
+          <div class="form-group"><label>স্টোরের নাম</label><input type="text" id="admStoreName" class="form-control" /></div>
+          <div class="form-group"><label>হিরো ব্যাজ লেখা</label><input type="text" id="admHeroBadge" class="form-control" /></div>
+          <div class="form-group"><label>সাবটাইটেল</label><input type="text" id="admSubtitle" class="form-control" /></div>
+          <div class="form-group"><label>উপরের নোট (সাধারণ অবস্থায়)</label><input type="text" id="admSingleNote" class="form-control" /></div>
+          <div class="form-group"><label>ফুটার লেখা</label><input type="text" id="admFooterText" class="form-control" /></div>
+          <div class="form-group"><label>নতুন অ্যাডমিন পাসওয়ার্ড (PIN)</label><input type="password" id="admPin" class="form-control" placeholder="নতুন পাসওয়ার্ড..." /></div>
+          <button type="button" class="btn-sm btn-save" style="padding:10px 20px;" onclick="saveGeneralSettings()">💾 সেভ করে লাইভ করুন</button>
+        </div>
+
+        <div class="admin-pane" id="tab-maintenance">
+          <div class="admin-item-card">
+            <h4 style="color:#fbbf24;margin-bottom:10px;">🌐 পুরো ওয়েবসাইট মেইনটেনেন্স মোড</h4>
+            <div class="toggle-switch-row">
+              <div>
+                <strong>Full Site Maintenance চালু করুন</strong>
+                <small style="display:block;color:#94a3b8;">চালু করলে সবার ফোনে পুরো সাইট বন্ধ হয়ে মেইনটেনেন্স পেজ দেখাবে।</small>
+              </div>
+              <label class="switch"><input type="checkbox" id="admSiteMaintToggle" /><span class="slider"></span></label>
+            </div>
+            <div class="form-group"><label>মেইনটেনেন্স শিরোনাম</label><input type="text" id="admMaintTitle" class="form-control" /></div>
+            <div class="form-group"><label>মেইনটেনেন্স বিস্তারিত মেসেজ</label><textarea id="admMaintMsg" class="form-control" rows="2"></textarea></div>
+            <div class="form-group" style="margin-bottom:0;"><label>সম্ভাব্য সময় (ETA)</label><input type="text" id="admMaintEta" class="form-control" /></div>
+          </div>
+
+          <div class="admin-item-card">
+            <h4 style="color:#38bdf8;margin-bottom:10px;">📢 উপরের নোট মেইনটেনেন্স মোড</h4>
+            <div class="toggle-switch-row">
+              <div><strong>উপরের নোটে মেইনটেনেন্স সতর্কতা দেখান</strong></div>
+              <label class="switch"><input type="checkbox" id="admNoteMaintToggle" /><span class="slider"></span></label>
+            </div>
+            <div class="form-group" style="margin-bottom:0;"><label>মেইনটেনেন্স নোটের লেখা</label><input type="text" id="admMaintNoteText" class="form-control" /></div>
+          </div>
+
+          <div class="admin-item-card">
+            <h4 style="color:#f8fafc;margin-bottom:10px;">🛠️ আলাদা আলাদা প্যানেল মেইনটেনেন্স</h4>
+            <div id="admPanelMaintList"></div>
+          </div>
+
+          <button type="button" class="btn-sm btn-save" style="padding:12px 24px;font-size:1rem;width:100%;" onclick="saveMaintenanceSettings()">💾 মেইনটেনেন্স সেটিংস লাইভ করুন</button>
+        </div>
+
+        <div class="admin-pane" id="tab-payments">
+          <div class="form-row">
+            <div class="form-group"><label>WhatsApp নাম্বার (880 সহ)</label><input type="text" id="admWaLink" class="form-control" /></div>
+            <div class="form-group"><label>WhatsApp দেখানোর নাম্বার</label><input type="text" id="admWaDisplay" class="form-control" /></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="color:#fff;">পেমেন্ট মাধ্যমসমূহ</strong>
+            <button type="button" class="btn-sm btn-add" onclick="adminAddWallet()">+ নতুন মাধ্যম</button>
+          </div>
+          <div id="admWalletsList"></div>
+          <button type="button" class="btn-sm btn-save" style="padding:10px 20px;" onclick="savePaymentSettings()">💾 পেমেন্ট সেটিংস লাইভ করুন</button>
+        </div>
+
+        <div class="admin-pane" id="tab-notice">
+          <div class="form-group"><label>সতর্কবার্তা শিরোনাম</label><input type="text" id="admNoticeTitle" class="form-control" /></div>
+          <div class="form-group"><label>পয়েন্টগুলো (প্রতি লাইনে ১টি)</label><textarea id="admNoticeLines" class="form-control" rows="4"></textarea></div>
+          <div class="form-group"><label>Thank You মেসেজ</label><input type="text" id="admNoticeThanks" class="form-control" /></div>
+          <button type="button" class="btn-sm btn-save" style="padding:10px 20px;" onclick="saveNoticeSettings()">💾 সতর্কবার্তা লাইভ করুন</button>
+        </div>
+
+        <div class="admin-pane" id="tab-products">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <span style="color:#94a3b8;font-size:0.88rem;">যেকোনো সময় (১ ঘণ্টা/১ দিন) Stock Out করতে পাশের বাটনে ক্লিক করে Save করুন।</span>
+            <button type="button" class="btn-sm btn-add" onclick="adminAddProduct()">+ নতুন প্যানেল যোগ করুন</button>
+          </div>
+          <div id="admProductsContainer"></div>
+          <button type="button" class="btn-sm btn-save" style="padding:12px 24px;font-size:1rem;width:100%;" onclick="saveProductsSettings()">💾 সব প্যানেল, দাম ও স্টক লাইভ করুন</button>
+        </div>
+
+        <div class="admin-pane" id="tab-delivery">
+          <div class="admin-item-card">
+            <h4 style="color:#7dd3fc;margin-bottom:8px;">🔑 হ্যাকের নাম, ওয়েবসাইট লিংক ও কী প্যাক করে পাঠান</h4>
+            <p style="color:#94a3b8;font-size:0.86rem;margin-bottom:14px;">উপরে হ্যাক/প্যানেলের নাম থাকবে, আর নিচে আপনার দেওয়া ভেরিফিকেশন ওয়েবসাইট লিংক ও কী (Key) সুন্দরভাবে প্যাক হয়ে যাবে—এক ক্লিকে কাস্টমারকে পাঠিয়ে দিন।</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>প্যানেল / হ্যাক সিলেক্ট করুন</label>
+                <select id="delPanelSelect" class="form-control" onchange="onDeliveryPanelChange()"></select>
+              </div>
+              <div class="form-group">
+                <label>সময় / মেয়াদ সিলেক্ট করুন</label>
+                <select id="delDurSelect" class="form-control" onchange="updateDeliveryPreview()"></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>কাস্টমারের হোয়াটসঅ্যাপ নাম্বার (ঐচ্ছিক, যেমন: 017...)</label>
+                <input type="tel" id="delCustPhone" class="form-control" placeholder="01XXXXXXXXX" />
+              </div>
+              <div class="form-group">
+                <label>ভেরিফিকেশন ওয়েবসাইট লিংক (Website Link) *</label>
+                <input type="text" id="delWebsiteLink" class="form-control" placeholder="https://example.com/..." oninput="updateDeliveryPreview()" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>ভেরিফিকেশন কী / License Key *</label>
+              <textarea id="delKeyText" class="form-control" rows="2" placeholder="আপনার কী (Key) এখানে লিখুন..." oninput="updateDeliveryPreview()"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>ভেরিফাই করার নির্দেশনা (কাস্টমারের জন্য)</label>
+              <textarea id="delExtraNote" class="form-control" rows="3" oninput="updateDeliveryPreview()">১. প্রথমে উপরের ওয়েবসাইট লিংকটি ওপেন করুন।
+২. ওয়েবসাইটের ভেতরে গিয়ে উপরে দেওয়া কী (Key) দিয়ে ভেরিফাই করে নিন।
+৩. ভেরিফাই হয়ে গেলে ব্যবহার শুরু করুন। কোনো সমস্যা হলে আমাদের মেসেজ দিন।</textarea>
+            </div>
+
+            <label style="font-size:0.86rem;color:#fbbf24;display:block;margin-bottom:6px;">📦 প্যাক করা মেসেজ প্রিভিউ:</label>
+            <div class="delivery-preview-box" id="deliveryPreviewBox"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-sm btn-add" style="padding:11px 18px;flex:1;" onclick="copyDeliveryPack()">📋 মেসেজ কপি করুন</button>
+              <button type="button" class="btn-sm btn-save" style="padding:11px 18px;flex:1;" onclick="sendDeliveryToCustomerWA()">📲 কাস্টমারের হোয়াটসঅ্যাপে পাঠান</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-pane" id="tab-backup">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+            <button type="button" class="btn-sm btn-add" style="padding:10px 16px;" onclick="exportConfig()">📥 ব্যাকআপ ডাউনলোড (JSON)</button>
+            <button type="button" class="btn-sm btn-danger" style="padding:10px 16px;" onclick="resetAllDefaults()">⚠️ ডিফল্ট রিসেট করুন</button>
+          </div>
+          <div class="form-group">
+            <label>ব্যাকআপ JSON ইম্পোর্ট করুন</label>
+            <input type="file" id="importJsonFile" accept=".json" class="form-control" onchange="importConfig(event)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✅ সম্পন্ন হয়েছে!</div>
+
+  <footer>
+    <span class="secret-admin-trigger" id="footerText" onclick="openAdminGate()">© 2026 KEYNOVA DIGITAL STORE — All Rights Reserved</span>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBqdftaEaAf9mOTYwPVHILSP2FpiztJEfw",
+      authDomain: "kainoba-23b23.firebaseapp.com",
+      databaseURL: "https://kainoba-23b23-default-rtdb.firebaseio.com",
+      projectId: "kainoba-23b23",
+      storageBucket: "kainoba-23b23.firebasestorage.app",
+      messagingSenderId: "84562051668",
+      appId: "1:84562051668:web:86ba9949bbd47bf9b3e3c1",
+      measurementId: "G-2DSSS4NGBQ"
+    };
+
+    const STORAGE_KEY = "keynova_store_v8";
+
+    const DEFAULT_DATA = {
+      storeName: "KEYNOVA DIGITAL STORE ✨",
+      heroBadge: "🔥 100% Trusted Digital Panel Store",
+      subtitle: "আপনার প্রয়োজনীয় প্যানেল ও সময় সিলেক্ট করে অর্ডার বাটনে ক্লিক করুন।",
+      singleNote: "⚡ নোট: পেমেন্ট ভেরিফিকেশনের জন্য ১–২ মিনিট সময় লাগবে। সকল প্যানেল ও সিস্টেম সম্পূর্ণ চালু আছে।",
+      footerText: "© 2026 KEYNOVA DIGITAL STORE — All Rights Reserved",
+      whatsappLinkNumber: "8801728592283",
+      whatsappDisplayNumber: "01728592283",
+      adminPin: "1234",
+      maintenance: {
+        siteMode: false,
+        siteTitle: "🛠️ ওয়েবসাইট মেইনটেনেন্স চলছে!",
+        siteMsg: "সার্ভার আপডেট ও প্যানেল মেইনটেনেন্সের কাজ চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার ভিজিট করুন।",
+        siteEta: "⏳ সম্ভাব্য সময়: ৩০ মিনিট – ১ ঘণ্টা",
+        noteMaintMode: false,
+        maintNoteText: "🛠️ নোট: বর্তমানে সার্ভার আপডেট ও মেইনটেনেন্সের কাজ চলছে। কিছু সময় অপেক্ষা করুন।"
+      },
+      noticeTitle: "⚠️ IMPORTANT NOTICE (জরুরি সতর্কবার্তা)",
+      noticeLines: [
+        "টাকা পাঠানোর আগে নম্বর ভালোভাবে যাচাই করুন।",
+        "ভুল নম্বরে টাকা পাঠালে KEYNOVA DIGITAL STORE দায়ী থাকবে না।",
+        "পেমেন্টের Transaction ID ও Screenshot সংরক্ষণ করুন এবং হোয়াটসঅ্যাপে পাঠিয়ে দিন।"
+      ],
+      noticeThanks: "❤️ Thank You for Choosing KEYNOVA DIGITAL STORE!",
+      wallets: [
+        { emoji: "🟢", name: "bKash (বিকাশ)", number: "01728592283", type: "Personal", color: "pink" },
+        { emoji: "🟠", name: "Nagad (নগদ)", number: "01813297978", type: "Personal", color: "orange" },
+        { emoji: "🔵", name: "Rocket (রকেট)", number: "01813297968", type: "Personal", color: "purple" }
+      ],
+      products: [
+        { id: "01", name: "DRIP CLIENT – NON ROOT", bn: "ড্রিপ ক্লায়েন্ট – নন রুট", category: "non-root", platform: "nonroot", tag: "Non-Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 70, inStock: true }, { label: "3 Days (৩ দিন)", price: 80, inStock: true }, { label: "7 Days (৭ দিন)", price: 165, inStock: true }, { label: "15 Days (১৫ দিন)", price: 320, inStock: true }, { label: "30 Days (৩০ দিন)", price: 550, inStock: true }] },
+        { id: "02", name: "DRIP CLIENT – ROOT", bn: "ড্রিপ ক্লায়েন্ট – রুট", category: "root", platform: "root", tag: "Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 40, inStock: true }, { label: "7 Days (৭ দিন)", price: 320, inStock: true }, { label: "30 Days (৩০ দিন)", price: 730, inStock: true }] },
+        { id: "03", name: "DRIP WIRE EXTERNAL", bn: "ড্রিপ ওয়্যার এক্সটার্নাল", category: "pc", platform: "pc", tag: "PC / External", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "3 Hours (৩ ঘণ্টা)", price: 30, inStock: true }, { label: "6 Hours (৬ ঘণ্টা)", price: 45, inStock: true }, { label: "12 Hours (১২ ঘণ্টা)", price: 80, inStock: true }, { label: "24 Hours (২৪ ঘণ্টা)", price: 110, inStock: true }, { label: "7 Days (৭ দিন)", price: 385, inStock: true }, { label: "30 Days (৩০ দিন)", price: 770, inStock: true }] },
+        { id: "04", name: "PHANTOM ANDROID – IOS", bn: "ফ্যান্টম অ্যান্ড্রয়েড – আইওএস", category: "ios-android", platform: "dual", tag: "Android & iOS", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Hour (১ ঘণ্টা)", price: 25, inStock: true }, { label: "3 Hours (৩ ঘণ্টা)", price: 50, inStock: true }, { label: "6 Hours (৬ ঘণ্টা)", price: 80, inStock: true }, { label: "12 Hours (১২ ঘণ্টা)", price: 110, inStock: true }, { label: "1 Day (১ দিন)", price: 135, inStock: true }, { label: "3 Days (৩ দিন)", price: 290, inStock: true }, { label: "7 Days (৭ দিন)", price: 550, inStock: true }, { label: "30 Days (৩০ দিন)", price: 660, inStock: true }] },
+        { id: "05", name: "LEGEND WIRE ANDROID", bn: "লেজেন্ড ওয়্যার অ্যান্ড্রয়েড", category: "ios-android", platform: "android", tag: "Android", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Hour (১ ঘণ্টা)", price: 15, inStock: true }, { label: "2 Hours (২ ঘণ্টা)", price: 20, inStock: true }, { label: "3 Hours (৩ ঘণ্টা)", price: 25, inStock: true }, { label: "6 Hours (৬ ঘণ্টা)", price: 45, inStock: true }, { label: "12 Hours (১২ ঘণ্টা)", price: 70, inStock: true }, { label: "1 Day (১ দিন)", price: 90, inStock: true }, { label: "3 Days (৩ দিন)", price: 200, inStock: true }, { label: "7 Days (৭ দিন)", price: 310, inStock: true }, { label: "15 Days (১৫ দিন)", price: 455, inStock: true }, { label: "30 Days (৩০ দিন)", price: 565, inStock: true }] },
+        { id: "06", name: "REZZX MOD ANDROID – IOS", bn: "রেজএক্স মড অ্যান্ড্রয়েড – আইওএস", category: "ios-android", platform: "dual", tag: "Android & iOS", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Hour (১ ঘণ্টা)", price: 15, inStock: true }, { label: "2 Hours (২ ঘণ্টা)", price: 25, inStock: true }, { label: "3 Hours (৩ ঘণ্টা)", price: 40, inStock: true }, { label: "6 Hours (৬ ঘণ্টা)", price: 80, inStock: true }, { label: "12 Hours (১২ ঘণ্টা)", price: 100, inStock: true }, { label: "1 Day (১ দিন)", price: 135, inStock: true }, { label: "3 Days (৩ দিন)", price: 310, inStock: true }, { label: "7 Days (৭ দিন)", price: 420, inStock: true }] },
+        { id: "07", name: "ZYTRON PRO – ROOT", bn: "জাইট্রন প্রো – রুট", category: "root", platform: "root", tag: "Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 80, inStock: true }, { label: "7 Days (৭ দিন)", price: 330, inStock: true }, { label: "15 Days (১৫ দিন)", price: 550, inStock: true }, { label: "31 Days (৩১ দিন)", price: 770, inStock: true }] },
+        { id: "08", name: "ANGRY MOOD", bn: "অ্যাংরি মুড", category: "redeem", platform: "redeem", tag: "Mod Panel", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 80, inStock: true }, { label: "7 Days (৭ দিন)", price: 330, inStock: true }, { label: "15 Days (১৫ দিন)", price: 550, inStock: true }, { label: "30 Days (৩০ দিন)", price: 880, inStock: true }] },
+        { id: "09", name: "HG CHEATS APK", bn: "এইচজি চিটস এপিকে", category: "non-root", platform: "android", tag: "APK", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 55, inStock: true }, { label: "7 Days (৭ দিন)", price: 190, inStock: true }, { label: "10 Days (১০ দিন)", price: 275, inStock: true }, { label: "30 Days (৩০ দিন)", price: 550, inStock: true }] },
+        { id: "10", name: "BR MODS – ROOT", bn: "বি আর মডস – রুট", category: "root", platform: "root", tag: "Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "Listed Price (তালিকাভুক্ত মূল্য)", price: 45, inStock: true }] },
+        { id: "11", name: "BR MOD APK – NON ROOT", bn: "বি আর মড এপিকে – নন রুট", category: "non-root", platform: "nonroot", tag: "Non-Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 55, inStock: true }, { label: "10 Days (১০ দিন)", price: 440, inStock: true }, { label: "30 Days (৩০ দিন)", price: 880, inStock: true }] },
+        { id: "12", name: "BR MOD PC", bn: "বি আর মড পিসি", category: "pc", platform: "pc", tag: "PC Panel", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 100, inStock: true }, { label: "10 Days (১০ দিন)", price: 310, inStock: true }, { label: "30 Days (৩০ দিন)", price: 530, inStock: true }] },
+        { id: "13", name: "HEX-BLADE ROOT", bn: "হেক্স-ব্লেড রুট", category: "root", platform: "root", tag: "Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 55, inStock: true }, { label: "3 Days (৩ দিন)", price: 90, inStock: true }, { label: "7 Days (৭ দিন)", price: 330, inStock: true }, { label: "15 Days (১৫ দিন)", price: 510, inStock: true }, { label: "30 Days (৩০ দিন)", price: 770, inStock: true }] },
+        { id: "14", name: "MYTH PANEL ANDROID & IOS", bn: "মিথ প্যানেল অ্যান্ড্রয়েড ও আইওএস", category: "ios-android", platform: "ios", tag: "Android & iOS", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Hour (১ ঘণ্টা)", price: 20, inStock: true }, { label: "3 Hours (৩ ঘণ্টা)", price: 30, inStock: true }, { label: "6 Hours (৬ ঘণ্টা)", price: 40, inStock: true }, { label: "12 Hours (১২ ঘণ্টা)", price: 70, inStock: true }, { label: "24 Hours (২৪ ঘণ্টা)", price: 110, inStock: true }, { label: "3 Days (৩ দিন)", price: 165, inStock: true }, { label: "7 Days (৭ দিন)", price: 330, inStock: true }, { label: "15 Days (১৫ দিন)", price: 495, inStock: true }, { label: "30 Days (৩০ দিন)", price: 605, inStock: true }] },
+        { id: "15", name: "FF GLORY PRO", bn: "এফএফ গ্লোরি প্রো", category: "redeem", platform: "redeem", tag: "Redeem Code", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Basic Redeem Code (১টি বেসিক রিডিম কোড)", price: 125, inStock: true }, { label: "2 Basic Redeem Codes (২টি বেসিক রিডিম কোড)", price: 245, inStock: true }, { label: "3 Basic Redeem Codes (৩টি বেসিক রিডিম কোড)", price: 355, inStock: true }, { label: "4 Basic Redeem Codes (৪টি বেসিক রিডিম কোড)", price: 460, inStock: true }] },
+        { id: "16", name: "PRIME MOD – NON ROOT", bn: "প্রাইম মড – নন রুট", category: "non-root", platform: "nonroot", tag: "Non-Root", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 35, inStock: true }, { label: "3 Days (৩ দিন)", price: 145, inStock: true }, { label: "7 Days (৭ দিন)", price: 245, inStock: true }, { label: "10 Days (১০ দিন)", price: 320, inStock: true }] },
+        { id: "17", name: "DELTA MODZ", bn: "ডেল্টা মডজ", category: "redeem", platform: "redeem", tag: "Mod Panel", inMaintenance: false, websiteLink: "",
+          packages: [{ label: "1 Day (১ দিন)", price: 70, inStock: true }, { label: "7 Days (৭ দিন)", price: 330, inStock: true }, { label: "15 Days (১৫ দিন)", price: 530, inStock: true }, { label: "30 Days (৩০ দিন)", price: 770, inStock: true }] }
+      ]
+    };
+
+    function normalizeData(data) {
+      if (!data.maintenance) data.maintenance = structuredClone(DEFAULT_DATA.maintenance);
+      if (!Array.isArray(data.products)) data.products = structuredClone(DEFAULT_DATA.products);
+      if (!Array.isArray(data.wallets)) data.wallets = structuredClone(DEFAULT_DATA.wallets);
+      data.products.forEach(p => {
+        if (p.websiteLink === undefined) p.websiteLink = p.fileLink || "";
+        if (!Array.isArray(p.packages)) p.packages = [];
+        p.packages.forEach(pkg => { if (pkg.inStock === undefined) pkg.inStock = true; });
+      });
+      return data;
+    }
+
+    function loadLocalConfig() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return normalizeData(JSON.parse(saved));
+      } catch (e) {}
+      return structuredClone(DEFAULT_DATA);
+    }
+
+    let storeData = loadLocalConfig();
+    const cardSelectedPkg = {};
+    let currentFilter = "all";
+    let searchQuery = "";
+    let selectedWalletIndex = 0;
+
+    let db = null;
+    let storeDocRef = null;
+
+    function setCloudStatus(text, type) {
+      const badge = document.getElementById("cloudStatusBadge");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = `cloud-badge ${type || ""}`;
+    }
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (e) {}
+      db = getFirestore(app);
+      storeDocRef = doc(db, "keynovaStore", "settings");
+
+      onSnapshot(storeDocRef, (snapshot) => {
+        if (snapshot.exists()) {
+          const cloudData = normalizeData(snapshot.data());
+          storeData = cloudData;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+          setCloudStatus("🟢 Cloud Live Connected", "connected");
+          renderTexts();
+          applyMaintenanceState();
+          renderProducts();
+          populateProductDropdown();
+          renderWallets();
+        } else {
+          setCloudStatus("🟡 Ready (প্রথমবার Save করলেই Cloud-এ যাবে)", "connected");
+        }
+      }, (err) => {
+        console.warn("Firestore listener warning:", err);
+        setCloudStatus("⚠️ Cloud Permission/DB চালু করুন", "error");
+      });
+    } catch (e) {
+      console.warn("Firebase init fallback to local:", e);
+      setCloudStatus("⚠️ Offline / Local Mode", "error");
+    }
+
+    async function saveConfig() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+      if (storeDocRef) {
+        try {
+          await setDoc(storeDocRef, JSON.parse(JSON.stringify(storeData)));
+          setCloudStatus("🟢 Cloud Live Synced", "connected");
+          return true;
+        } catch (err) {
+          console.error("Firestore save error:", err);
+          setCloudStatus("❌ Firestore Rules/DB চেক করুন", "error");
+          showToast("⚠️ লোকাল সেভ হয়েছে, তবে Firebase Console-এ Firestore Test Mode চালু করুন!");
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function getPlatformIconHtml(platform) {
+      const icons = {
+        pc: { cls: "logo-pc", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>` },
+        ios: { cls: "logo-ios", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>` },
+        android: { cls: "logo-android", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.54-.38-.83-.22-.3.16-.42.54-.26.85l1.84 3.18C3.83 10.97 2.09 13.73 2 17h20c-.09-3.27-1.83-6.03-4.4-7.52zM8.5 14c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm7 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>` },
+        dual: { cls: "logo-dual", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>` },
+        nonroot: { cls: "logo-nonroot", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>` },
+        root: { cls: "logo-root", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path></svg>` },
+        redeem: { cls: "logo-redeem", svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>` }
+      };
+      const item = icons[platform] || icons.redeem;
+      return `<div class="platform-logo-box ${item.cls}">${item.svg}</div>`;
+    }
+
+    function applyMaintenanceState() {
+      const m = storeData.maintenance;
+      const maintScreen = document.getElementById("maintenanceScreen");
+      const catalogPage = document.getElementById("catalogPage");
+      const paymentPage = document.getElementById("paymentPage");
+
+      document.getElementById("maintSiteTitle").textContent = m.siteTitle;
+      document.getElementById("maintSiteMsg").textContent = m.siteMsg;
+      document.getElementById("maintSiteEta").textContent = m.siteEta;
+      const maintWa = document.getElementById("maintWaBtn");
+      maintWa.href = `https://wa.me/${storeData.whatsappLinkNumber}`;
+      maintWa.textContent = `📞 জরুরি যোগাযোগ: ${storeData.whatsappDisplayNumber}`;
+
+      if (m.siteMode) {
+        maintScreen.classList.add("active");
+        catalogPage.classList.remove("active");
+        paymentPage.classList.remove("active");
+      } else {
+        maintScreen.classList.remove("active");
+        if (!paymentPage.classList.contains("active")) catalogPage.classList.add("active");
+      }
+
+      const noteBox = document.getElementById("singleNoteBox");
+      const noteText = document.getElementById("singleNoteText");
+      if (m.noteMaintMode) {
+        noteBox.className = "single-note-box maintenance";
+        noteText.textContent = m.maintNoteText;
+      } else {
+        noteBox.className = "single-note-box normal";
+        noteText.textContent = storeData.singleNote;
+      }
+    }
+
+    function goHomePage() {
+      if (storeData.maintenance.siteMode) return;
+      document.getElementById("paymentPage").classList.remove("active");
+      document.getElementById("catalogPage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPaymentPage(prodId) {
+      if (storeData.maintenance.siteMode) return;
+      const targetProd = storeData.products.find(p => p.id === prodId);
+      if (targetProd && targetProd.inMaintenance) {
+        showToast("🛠️ এই প্যানেলটি বর্তমানে মেইনটেনেন্সে আছে!");
+        return;
+      }
+      if (targetProd && targetProd.packages.every(pkg => !pkg.inStock)) {
+        showToast("❌ এই প্যানেলের সব প্যাকেজ বর্তমানে স্টক আউট!");
+        return;
+      }
+      populateProductDropdown();
+      if (prodId) {
+        document.getElementById("orderProduct").value = prodId;
+        populateDurationDropdown();
+        document.getElementById("orderDuration").value = String(cardSelectedPkg[prodId] || 0);
+      }
+      updateOrderSummary();
+      document.getElementById("catalogPage").classList.remove("active");
+      document.getElementById("paymentPage").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTexts() {
+      const parts = storeData.storeName.split(" ");
+      const first = parts[0] || "KEYNOVA";
+      const rest = parts.slice(1).join(" ");
+      document.getElementById("topBrandLogo").innerHTML = `👑 ${escapeHtml(first)} <span>${escapeHtml(rest)}</span>`;
+      document.title = storeData.storeName;
+      document.getElementById("heroBadge").textContent = storeData.heroBadge;
+      document.getElementById("heroTitle").textContent = storeData.storeName;
+      document.getElementById("heroSubtitle").textContent = storeData.subtitle;
+      document.getElementById("footerText").textContent = storeData.footerText;
+
+      document.getElementById("noticeTitle").textContent = storeData.noticeTitle;
+      document.getElementById("noticeList").innerHTML = storeData.noticeLines.map(line => `<li>${escapeHtml(line)}</li>`).join("");
+      const waEl = document.getElementById("noticeWaSupport");
+      waEl.textContent = `📞 WhatsApp Support: ${storeData.whatsappDisplayNumber}`;
+      waEl.href = `https://wa.me/${storeData.whatsappLinkNumber}`;
+      document.getElementById("noticeThanks").textContent = storeData.noticeThanks;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = storeData.products.filter(p => {
+        const matchCat = currentFilter === "all" || p.category === currentFilter;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = p.name.toLowerCase().includes(q) || p.bn.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#cbd5e1;padding:40px;">কোনো প্যানেল পাওয়া যায়নি।</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        if (
+          cardSelectedPkg[p.id] === undefined ||
+          cardSelectedPkg[p.id] >= p.packages.length ||
+          !p.packages[cardSelectedPkg[p.id]].inStock
+        ) {
+          const firstAvail = p.packages.findIndex(pkg => pkg.inStock);
+          cardSelectedPkg[p.id] = firstAvail >= 0 ? firstAvail : 0;
+        }
+        const activeIdx = cardSelectedPkg[p.id];
+        const activePkg = p.packages[activeIdx] || { label: "N/A", price: 0, inStock: false };
+        const isMaint = !!p.inMaintenance;
+        const allOutOfStock = p.packages.every(pkg => !pkg.inStock);
+
+        const chipsHtml = p.packages.map((pkg, idx) => {
+          if (!pkg.inStock) {
+            return `
+              <button type="button" class="dur-chip stock-out" onclick="showToast('❌ ${escapeHtml(pkg.label)} বর্তমানে স্টক আউট!')">
+                <span style="text-decoration:line-through;">${escapeHtml(pkg.label)}</span> — ❌ Stock Out
+              </button>
+            `;
+          }
+          return `
+            <button type="button" class="dur-chip ${idx === activeIdx ? "selected" : ""}" onclick="selectCardPkg('${escapeHtml(p.id)}', ${idx})">
+              ${escapeHtml(pkg.label)} — ৳${pkg.price}
+            </button>
+          `;
+        }).join("");
+
+        let actionBtnHtml = `<button type="button" class="buy-btn" onclick="openPaymentPage('${escapeHtml(p.id)}')">অর্ডার করুন ➔</button>`;
+        if (isMaint) {
+          actionBtnHtml = `<button type="button" class="buy-btn maint-disabled" onclick="showToast('🛠️ এই প্যানেলটি এখন মেইনটেনেন্সে আছে!')">🛠️ মেইনটেনেন্স চলছে</button>`;
+        } else if (allOutOfStock) {
+          actionBtnHtml = `<button type="button" class="buy-btn stockout-disabled" onclick="showToast('❌ এই প্যানেলের সব প্যাকেজ স্টক আউট!')">❌ স্টক আউট</button>`;
+        }
+
+        return `
+          <article class="product-card ${isMaint ? "is-maintenance" : ""}">
+            <div>
+              <div class="card-header">
+                <div class="card-title-wrap">
+                  ${getPlatformIconHtml(p.platform)}
+                  <div>
+                    <span class="serial-tag">#${escapeHtml(p.id)}</span>
+                    <h3 class="prod-title">${escapeHtml(p.name)}</h3>
+                    <div class="prod-bn">${escapeHtml(p.bn)}</div>
+                  </div>
+                </div>
+                ${isMaint ? `<span class="maint-pill">🛠️ MAINTENANCE</span>` : `<span class="cat-pill">${escapeHtml(p.tag)}</span>`}
+              </div>
+              <span class="pkg-label">সময় ও প্যাকেজ সিলেক্ট করুন:</span>
+              <div class="duration-chips">${chipsHtml}</div>
+            </div>
+            <div class="card-footer">
+              <div class="price-box">
+                <small>নির্বাচিত মূল্য</small>
+                <div class="price-val">${allOutOfStock ? "Stock Out" : `৳${activePkg.price}`}</div>
+              </div>
+              ${actionBtnHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectCardPkg(prodId, idx) {
+      const prod = storeData.products.find(p => p.id === prodId);
+      if (prod && prod.packages[idx] && !prod.packages[idx].inStock) {
+        showToast("❌ এই প্যাকেজটি বর্তমানে স্টক আউট!");
+        return;
+      }
+      cardSelectedPkg[prodId] = idx;
+      renderProducts();
+    }
+
+    function populateProductDropdown() {
+      const sel = document.getElementById("orderProduct");
+      const prev = sel.value;
+      sel.innerHTML = storeData.products.map(p =>
+        `<option value="${escapeHtml(p.id)}">${escapeHtml(p.id)}. ${escapeHtml(p.name)} (${escapeHtml(p.bn)})${p.inMaintenance ? " [🛠️ Maintenance]" : ""}</option>`
+      ).join("");
+      if (prev && storeData.products.some(p => p.id === prev)) sel.value = prev;
+      populateDurationDropdown();
+    }
+
+    function populateDurationDropdown() {
+      const prodId = document.getElementById("orderProduct").value;
+      const prod = storeData.products.find(p => p.id === prodId) || storeData.products[0];
+      const durSel = document.getElementById("orderDuration");
+      if (!prod) { durSel.innerHTML = ""; return; }
+      durSel.innerHTML = prod.packages.map((pkg, idx) =>
+        `<option value="${idx}" ${!pkg.inStock ? "disabled" : ""}>${escapeHtml(pkg.label)} — ${pkg.inStock ? `৳${pkg.price}` : "❌ Stock Out"}</option>`
+      ).join("");
+      const firstAvail = prod.packages.findIndex(pkg => pkg.inStock);
+      if (firstAvail >= 0) durSel.value = String(firstAvail);
+      updateOrderSummary();
+    }
+
+    function updateOrderSummary() {
+      const prodId = document.getElementById("orderProduct").value;
+      const durIdx = parseInt(document.getElementById("orderDuration").value || "0", 10);
+      const prod = storeData.products.find(p => p.id === prodId) || storeData.products[0];
+      if (!prod) return;
+      const pkg = prod.packages[durIdx] || prod.packages[0] || { label: "", price: 0, inStock: false };
+
+      document.getElementById("payPageProdTitle").textContent = `${prod.id}. ${prod.name}${prod.inMaintenance ? " (🛠️ Maintenance)" : ""}`;
+      document.getElementById("payPagePkgLabel").textContent = `প্যাকেজ: ${pkg.label}${!pkg.inStock ? " (❌ Stock Out)" : ""}`;
+      document.getElementById("payPageTotalPrice").textContent = pkg.inStock ? `৳${pkg.price}` : "Stock Out";
+
+      const subBtn = document.getElementById("submitOrderBtn");
+      if (prod.inMaintenance) {
+        subBtn.disabled = true; subBtn.style.opacity = "0.55";
+        subBtn.textContent = "🛠️ এই প্যানেলটি বর্তমানে মেইনটেনেন্সে আছে";
+      } else if (!pkg.inStock) {
+        subBtn.disabled = true; subBtn.style.opacity = "0.55";
+        subBtn.textContent = "❌ নির্বাচিত প্যাকেজটি বর্তমানে স্টক আউট";
+      } else {
+        subBtn.disabled = false; subBtn.style.opacity = "1";
+        subBtn.textContent = "📩 অর্ডার কনফার্ম করে ডাইরেক্ট হোয়াটসঅ্যাপে পাঠান";
+      }
+    }
+
+    function renderWallets() {
+      if (selectedWalletIndex >= storeData.wallets.length) selectedWalletIndex = 0;
+      document.getElementById("walletGrid").innerHTML = storeData.wallets.map((w, idx) => `
+        <div class="wallet-card ${idx === selectedWalletIndex ? "active" : ""}" data-color="${escapeHtml(w.color || "cyan")}" onclick="selectWallet(${idx})">
+          <div class="wallet-head">
+            <div class="wallet-title">${escapeHtml(w.emoji)} ${escapeHtml(w.name)}</div>
+            <span class="wallet-badge">${escapeHtml(w.type)}</span>
+          </div>
+          <div class="wallet-num-box">
+            <span class="wallet-num">${escapeHtml(w.number)}</span>
+            <button type="button" class="copy-btn" onclick="copyNumber(event, '${escapeHtml(w.number)}')">কপি</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectWallet(idx) { selectedWalletIndex = idx; renderWallets(); }
+
+    function copyNumber(e, num) {
+      e.stopPropagation();
+      navigator.clipboard.writeText(num).then(() => showToast(`✅ নাম্বার কপি হয়েছে: ${num}`)).catch(() => showToast(`নাম্বার: ${num}`));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const prodId = document.getElementById("orderProduct").value;
+      const durIdx = parseInt(document.getElementById("orderDuration").value || "0", 10);
+      const prod = storeData.products.find(p => p.id === prodId) || storeData.products[0];
+      const pkg = prod.packages[durIdx] || prod.packages[0];
+
+      if (prod.inMaintenance) { alert("দুঃখিত, এই প্যানেলটি বর্তমানে মেইনটেনেন্সে আছে।"); return; }
+      if (!pkg.inStock) { alert("দুঃখিত, এই প্যাকেজটি বর্তমানে স্টক আউট।"); return; }
+
+      const wallet = storeData.wallets[selectedWalletIndex] || storeData.wallets[0];
+      const customerName = document.getElementById("customerName").value.trim();
+      const senderNum = document.getElementById("senderNumber").value.trim();
+      const trxId = document.getElementById("trxId").value.trim();
+
+      if (senderNum.length < 10) { alert("সঠিক মোবাইল নাম্বার দিন।"); return; }
+      if (trxId.length < 4) { alert("সঠিক Transaction ID দিন।"); return; }
+
+      const message =
+`👑 *${storeData.storeName} — নতুন অর্ডার* 👑
+
+📦 *প্যানেল:* ${prod.id}. ${prod.name} (${prod.bn})
+⏱️ *প্যাকেজ:* ${pkg.label}
+💰 *মূল্য:* ৳${pkg.price}
+
+💳 *পেমেন্ট মাধ্যম:* ${wallet.name} (${wallet.type}) — ${wallet.number}
+📱 *সেন্ডার নাম্বার:* ${senderNum}
+🧾 *Transaction ID:* ${trxId}
+${customerName ? `👤 *কাস্টমার:* ${customerName}\n` : ""}
+📸 *(আমি এই মেসেজের সাথে পেমেন্টের স্ক্রিনশটটি পাঠাচ্ছি — দয়া করে ভেরিফাই করে কী ও ওয়েবসাইট লিংক দিন।)*`;
+
+      window.open(`https://wa.me/${storeData.whatsappLinkNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    function openSupportModal() { document.getElementById("supportModal").classList.add("open"); }
+    function closeSupportModal() { document.getElementById("supportModal").classList.remove("open"); }
+    function sendSupportWhatsApp() {
+      const msg = document.getElementById("supportMsgInput").value.trim() || "হ্যালো, আমার সাপোর্ট প্রয়োজন।";
+      const fullText = `🎧 *${storeData.storeName} — সাপোর্ট মেসেজ*\n\n${msg}`;
+      window.open(`https://wa.me/${storeData.whatsappLinkNumber}?text=${encodeURIComponent(fullText)}`, "_blank");
+    }
+
+    document.getElementById("filterTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderProducts();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => { searchQuery = e.target.value.trim(); renderProducts(); });
+    document.getElementById("orderProduct").addEventListener("change", populateDurationDropdown);
+    document.getElementById("orderDuration").addEventListener("change", updateOrderSummary);
+
+    function openAdminGate() { document.getElementById("adminPinInput").value = ""; document.getElementById("adminLoginModal").classList.add("open"); }
+    function closeAdminGate() { document.getElementById("adminLoginModal").classList.remove("open"); }
+    function verifyAdminPin() {
+      if (document.getElementById("adminPinInput").value.trim() === storeData.adminPin) {
+        closeAdminGate(); openAdminDashboard();
+      } else { alert("❌ ভুল পাসওয়ার্ড!"); }
+    }
+
+    function openAdminDashboard() {
+      document.getElementById("admStoreName").value = storeData.storeName;
+      document.getElementById("admHeroBadge").value = storeData.heroBadge;
+      document.getElementById("admSubtitle").value = storeData.subtitle;
+      document.getElementById("admSingleNote").value = storeData.singleNote;
+      document.getElementById("admFooterText").value = storeData.footerText;
+      document.getElementById("admPin").value = storeData.adminPin;
+
+      const m = storeData.maintenance;
+      document.getElementById("admSiteMaintToggle").checked = !!m.siteMode;
+      document.getElementById("admMaintTitle").value = m.siteTitle;
+      document.getElementById("admMaintMsg").value = m.siteMsg;
+      document.getElementById("admMaintEta").value = m.siteEta;
+      document.getElementById("admNoteMaintToggle").checked = !!m.noteMaintMode;
+      document.getElementById("admMaintNoteText").value = m.maintNoteText;
+      renderAdminPanelMaintList();
+
+      document.getElementById("admWaLink").value = storeData.whatsappLinkNumber;
+      document.getElementById("admWaDisplay").value = storeData.whatsappDisplayNumber;
+      document.getElementById("admNoticeTitle").value = storeData.noticeTitle;
+      document.getElementById("admNoticeLines").value = storeData.noticeLines.join("\n");
+      document.getElementById("admNoticeThanks").value = storeData.noticeThanks;
+
+      renderAdminWallets();
+      renderAdminProducts();
+      initDeliveryTab();
+      document.getElementById("adminDashboardModal").classList.add("open");
+    }
+
+    function closeAdminDashboard() { document.getElementById("adminDashboardModal").classList.remove("open"); }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${tab}`).classList.add("active");
+    }
+
+    async function saveGeneralSettings() {
+      storeData.storeName = document.getElementById("admStoreName").value.trim() || "KEYNOVA DIGITAL STORE ✨";
+      storeData.heroBadge = document.getElementById("admHeroBadge").value.trim();
+      storeData.subtitle = document.getElementById("admSubtitle").value.trim();
+      storeData.singleNote = document.getElementById("admSingleNote").value.trim();
+      storeData.footerText = document.getElementById("admFooterText").value.trim();
+      const newPin = document.getElementById("admPin").value.trim();
+      if (newPin) storeData.adminPin = newPin;
+      const ok = await saveConfig();
+      renderTexts(); applyMaintenanceState();
+      if (ok) showToast("✅ স্টোরের লেখা লাইভ ক্লাউডে সেভ হয়েছে!");
+    }
+
+    function renderAdminPanelMaintList() {
+      document.getElementById("admPanelMaintList").innerHTML = storeData.products.map((p, idx) => `
+        <div class="toggle-switch-row" style="margin-bottom:8px;padding:9px 12px;">
+          <span style="font-size:0.9rem;"><strong>#${escapeHtml(p.id)}</strong> ${escapeHtml(p.name)}</span>
+          <label class="switch">
+            <input type="checkbox" class="adm-panel-maint-chk" data-idx="${idx}" ${p.inMaintenance ? "checked" : ""} />
+            <span class="slider"></span>
+          </label>
+        </div>
+      `).join("");
+    }
+
+    async function saveMaintenanceSettings() {
+      storeData.maintenance = {
+        siteMode: document.getElementById("admSiteMaintToggle").checked,
+        siteTitle: document.getElementById("admMaintTitle").value.trim(),
+        siteMsg: document.getElementById("admMaintMsg").value.trim(),
+        siteEta: document.getElementById("admMaintEta").value.trim(),
+        noteMaintMode: document.getElementById("admNoteMaintToggle").checked,
+        maintNoteText: document.getElementById("admMaintNoteText").value.trim()
+      };
+      document.querySelectorAll(".adm-panel-maint-chk").forEach(chk => {
+        storeData.products[chk.dataset.idx].inMaintenance = chk.checked;
+      });
+      const ok = await saveConfig();
+      applyMaintenanceState(); renderProducts(); populateProductDropdown();
+      if (ok) showToast("✅ মেইনটেনেন্স সেটিংস সবার জন্য লাইভ হয়েছে!");
+    }
+
+    function renderAdminWallets() {
+      document.getElementById("admWalletsList").innerHTML = storeData.wallets.map((w, i) => `
+        <div class="admin-item-card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+            <strong style="color:#38bdf8;">মাধ্যম #${i + 1}</strong>
+            <button type="button" class="btn-sm btn-danger" onclick="adminDeleteWallet(${i})">ডিলিট</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>ইমোজি</label><input type="text" class="form-control adm-w-emoji" data-i="${i}" value="${escapeHtml(w.emoji)}" /></div>
+            <div class="form-group"><label>মাধ্যমের নাম</label><input type="text" class="form-control adm-w-name" data-i="${i}" value="${escapeHtml(w.name)}" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>নাম্বার</label><input type="text" class="form-control adm-w-num" data-i="${i}" value="${escapeHtml(w.number)}" /></div>
+            <div class="form-group"><label>ধরন (Personal / Agent / Merchant)</label><input type="text" class="form-control adm-w-type" data-i="${i}" value="${escapeHtml(w.type)}" /></div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>কার্ড কালার</label>
+            <select class="form-control adm-w-color" data-i="${i}">
+              <option value="pink" ${w.color === "pink" ? "selected" : ""}>Pink (bKash)</option>
+              <option value="orange" ${w.color === "orange" ? "selected" : ""}>Orange (Nagad)</option>
+              <option value="purple" ${w.color === "purple" ? "selected" : ""}>Purple (Rocket)</option>
+              <option value="cyan" ${w.color === "cyan" ? "selected" : ""}>Cyan (Other)</option>
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function syncWalletsFromInputs() {
+      document.querySelectorAll(".adm-w-emoji").forEach(el => { storeData.wallets[el.dataset.i].emoji = el.value.trim(); });
+      document.querySelectorAll(".adm-w-name").forEach(el => { storeData.wallets[el.dataset.i].name = el.value.trim(); });
+      document.querySelectorAll(".adm-w-num").forEach(el => { storeData.wallets[el.dataset.i].number = el.value.trim(); });
+      document.querySelectorAll(".adm-w-type").forEach(el => { storeData.wallets[el.dataset.i].type = el.value.trim(); });
+      document.querySelectorAll(".adm-w-color").forEach(el => { storeData.wallets[el.dataset.i].color = el.value; });
+    }
+
+    function adminAddWallet() {
+      syncWalletsFromInputs();
+      storeData.wallets.push({ emoji: "💳", name: "Upay / Bank", number: "01XXXXXXXXX", type: "Personal", color: "cyan" });
+      renderAdminWallets();
+    }
+
+    function adminDeleteWallet(idx) {
+      syncWalletsFromInputs();
+      if (storeData.wallets.length <= 1) return alert("কমপক্ষে ১টি পেমেন্ট মাধ্যম থাকতে হবে।");
+      storeData.wallets.splice(idx, 1);
+      renderAdminWallets();
+    }
+
+    async function savePaymentSettings() {
+      syncWalletsFromInputs();
+      storeData.whatsappLinkNumber = document.getElementById("admWaLink").value.trim();
+      storeData.whatsappDisplayNumber = document.getElementById("admWaDisplay").value.trim();
+      const ok = await saveConfig();
+      renderWallets(); renderTexts(); applyMaintenanceState();
+      if (ok) showToast("✅ পেমেন্ট মাধ্যম ও হোয়াটসঅ্যাপ লাইভ হয়েছে!");
+    }
+
+    async function saveNoticeSettings() {
+      storeData.noticeTitle = document.getElementById("admNoticeTitle").value.trim();
+      storeData.noticeLines = document.getElementById("admNoticeLines").value.split("\n").map(s => s.trim()).filter(Boolean);
+      storeData.noticeThanks = document.getElementById("admNoticeThanks").value.trim();
+      const ok = await saveConfig();
+      renderTexts();
+      if (ok) showToast("✅ জরুরি সতর্কবার্তা লাইভ হয়েছে!");
+    }
+
+    function renderAdminProducts() {
+      document.getElementById("admProductsContainer").innerHTML = storeData.products.map((p, pIdx) => {
+        const pkgsHtml = p.packages.map((pkg, kIdx) => `
+          <div class="admin-pkg-row">
+            <input type="text" class="form-control adm-pkg-label" data-p="${pIdx}" data-k="${kIdx}" value="${escapeHtml(pkg.label)}" placeholder="সময়" />
+            <input type="number" class="form-control adm-pkg-price" data-p="${pIdx}" data-k="${kIdx}" value="${pkg.price}" placeholder="দাম" />
+            <button type="button" class="stock-toggle-btn ${pkg.inStock ? "in-stock" : "out-stock"}" onclick="togglePackageStock(${pIdx}, ${kIdx})">
+              ${pkg.inStock ? "✅ স্টক আছে" : "❌ Stock Out"}
+            </button>
+            <button type="button" class="btn-sm btn-danger" onclick="adminRemovePackage(${pIdx}, ${kIdx})">✕</button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="admin-item-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <strong style="color:#38bdf8;">প্যানেল #${escapeHtml(p.id)}</strong>
+              <button type="button" class="btn-sm btn-danger" onclick="adminDeleteProduct(${pIdx})">ডিলিট</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>ইংরেজি নাম</label><input type="text" class="form-control adm-p-name" data-p="${pIdx}" value="${escapeHtml(p.name)}" /></div>
+              <div class="form-group"><label>বাংলা নাম</label><input type="text" class="form-control adm-p-bn" data-p="${pIdx}" value="${escapeHtml(p.bn)}" /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>ট্যাগ</label><input type="text" class="form-control adm-p-tag" data-p="${pIdx}" value="${escapeHtml(p.tag)}" /></div>
+              <div class="form-group">
+                <label>লোগো</label>
+                <select class="form-control adm-p-plat" data-p="${pIdx}">
+                  <option value="pc" ${p.platform === "pc" ? "selected" : ""}>💻 PC Logo</option>
+                  <option value="ios" ${p.platform === "ios" ? "selected" : ""}>🍎 iPhone / iOS Logo</option>
+                  <option value="android" ${p.platform === "android" ? "selected" : ""}>📱 Android Logo</option>
+                  <option value="dual" ${p.platform === "dual" ? "selected" : ""}>📱🍎 Android & iOS</option>
+                  <option value="nonroot" ${p.platform === "nonroot" ? "selected" : ""}>🛡️ Non-Root</option>
+                  <option value="root" ${p.platform === "root" ? "selected" : ""}>⚡ Root</option>
+                  <option value="redeem" ${p.platform === "redeem" ? "selected" : ""}>⭐ Mod / Redeem</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>ডিফল্ট ভেরিফিকেশন ওয়েবসাইট লিংক (ঐচ্ছিক - কী ডেলিভারির সময় অটো বসবে)</label>
+              <input type="text" class="form-control adm-p-web" data-p="${pIdx}" value="${escapeHtml(p.websiteLink || "")}" placeholder="https://example.com/..." />
+            </div>
+            <label style="font-size:0.84rem;color:#94a3b8;display:block;margin-bottom:6px;">প্যাকেজ, দাম ও স্টক স্ট্যাটাস:</label>
+            ${pkgsHtml}
+            <button type="button" class="btn-sm btn-secondary" onclick="adminAddPackage(${pIdx})">+ নতুন সময়/দাম যোগ</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function syncAdminProducts() {
+      document.querySelectorAll(".adm-p-name").forEach(el => { storeData.products[el.dataset.p].name = el.value.trim(); });
+      document.querySelectorAll(".adm-p-bn").forEach(el => { storeData.products[el.dataset.p].bn = el.value.trim(); });
+      document.querySelectorAll(".adm-p-tag").forEach(el => { storeData.products[el.dataset.p].tag = el.value.trim(); });
+      document.querySelectorAll(".adm-p-plat").forEach(el => { storeData.products[el.dataset.p].platform = el.value; });
+      document.querySelectorAll(".adm-p-web").forEach(el => { storeData.products[el.dataset.p].websiteLink = el.value.trim(); });
+      document.querySelectorAll(".adm-pkg-label").forEach(el => { storeData.products[el.dataset.p].packages[el.dataset.k].label = el.value.trim(); });
+      document.querySelectorAll(".adm-pkg-price").forEach(el => { storeData.products[el.dataset.p].packages[el.dataset.k].price = Number(el.value) || 0; });
+    }
+
+    function togglePackageStock(pIdx, kIdx) {
+      syncAdminProducts();
+      storeData.products[pIdx].packages[kIdx].inStock = !storeData.products[pIdx].packages[kIdx].inStock;
+      renderAdminProducts();
+    }
+
+    function adminAddPackage(pIdx) { syncAdminProducts(); storeData.products[pIdx].packages.push({ label: "New Package", price: 100, inStock: true }); renderAdminProducts(); }
+    function adminRemovePackage(pIdx, kIdx) {
+      syncAdminProducts();
+      if (storeData.products[pIdx].packages.length <= 1) return alert("কমপক্ষে ১টি প্যাকেজ থাকতে হবে।");
+      storeData.products[pIdx].packages.splice(kIdx, 1); renderAdminProducts();
+    }
+    function adminAddProduct() {
+      syncAdminProducts();
+      const nextId = String(storeData.products.length + 1).padStart(2, "0");
+      storeData.products.push({ id: nextId, name: "NEW PANEL", bn: "নতুন প্যানেল", category: "pc", platform: "pc", tag: "New", inMaintenance: false, websiteLink: "", packages: [{ label: "1 Day (১ দিন)", price: 100, inStock: true }] });
+      renderAdminProducts(); renderAdminPanelMaintList(); initDeliveryTab();
+    }
+    function adminDeleteProduct(pIdx) {
+      syncAdminProducts();
+      if (!confirm("এই প্যানেলটি ডিলিট করতে চান?")) return;
+      storeData.products.splice(pIdx, 1); renderAdminProducts(); renderAdminPanelMaintList(); initDeliveryTab();
+    }
+    async function saveProductsSettings() {
+      syncAdminProducts();
+      const ok = await saveConfig();
+      renderProducts(); populateProductDropdown(); renderAdminPanelMaintList(); initDeliveryTab();
+      if (ok) showToast("✅ সব প্যানেল, দাম ও স্টক লাইভ হয়েছে!");
+    }
+
+    function initDeliveryTab() {
+      const sel = document.getElementById("delPanelSelect");
+      sel.innerHTML = storeData.products.map(p =>
+        `<option value="${escapeHtml(p.id)}">${escapeHtml(p.id)}. ${escapeHtml(p.name)}</option>`
+      ).join("");
+      onDeliveryPanelChange();
+    }
+
+    function onDeliveryPanelChange() {
+      const pid = document.getElementById("delPanelSelect").value;
+      const prod = storeData.products.find(p => p.id === pid) || storeData.products[0];
+      if (!prod) return;
+      document.getElementById("delDurSelect").innerHTML = prod.packages.map(pkg =>
+        `<option value="${escapeHtml(pkg.label)}">${escapeHtml(pkg.label)}</option>`
+      ).join("");
+      if (prod.websiteLink) {
+        document.getElementById("delWebsiteLink").value = prod.websiteLink;
+      }
+      updateDeliveryPreview();
+    }
+
+    function getPackedDeliveryText() {
+      const pid = document.getElementById("delPanelSelect").value;
+      const prod = storeData.products.find(p => p.id === pid) || storeData.products[0];
+      const dur = document.getElementById("delDurSelect").value || "";
+      const webLink = document.getElementById("delWebsiteLink").value.trim() || "https://your-verification-website.com";
+      const key = document.getElementById("delKeyText").value.trim() || "YOUR-KEY-HERE";
+      const note = document.getElementById("delExtraNote").value.trim();
+
+      return `✅ *পেমেন্ট ভেরিফাই সম্পন্ন হয়েছে!*
+━━━━━━━━━━━━━━━━━━
+👑 *${storeData.storeName}*
+
+🎮 *প্যানেল / হ্যাকের নাম:* ${prod ? prod.name : ""}
+⏱️ *মেয়াদ:* ${dur}
+
+🌐 *ভেরিফিকেশন ওয়েবসাইট লিংক:*
+${webLink}
+
+🔑 *আপনার ভেরিফিকেশন কী (Key):*
+\`${key}\`
+${note ? `\n📌 *ভেরিফাই করার নিয়ম:*\n${note}\n` : ""}━━━━━━━━━━━━━━━━━━
+❤️ ধন্যবাদ! কোনো সাহায্য লাগলে আমাদের মেসেজ দিন।`;
+    }
+
+    function updateDeliveryPreview() {
+      document.getElementById("deliveryPreviewBox").textContent = getPackedDeliveryText();
+    }
+
+    function copyDeliveryPack() {
+      const text = getPackedDeliveryText();
+      navigator.clipboard.writeText(text).then(() => showToast("✅ প্যাক করা মেসেজ কপি হয়েছে!"));
+    }
+
+    function sendDeliveryToCustomerWA() {
+      let phone = document.getElementById("delCustPhone").value.replace(/\D/g, "");
+      const text = getPackedDeliveryText();
+      if (!phone) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+        return;
+      }
+      if (phone.startsWith("01")) phone = "88" + phone;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function exportConfig() {
+      const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "keynova-backup.json"; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importConfig(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function (ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.products && parsed.wallets) {
+            storeData = normalizeData(parsed);
+            await saveConfig();
+            initAll(); openAdminDashboard(); showToast("✅ ব্যাকআপ ক্লাউডে রিস্টোর হয়েছে!");
+          } else alert("ভুল ফাইল!");
+        } catch { alert("ফাইল পড়া যায়নি!"); }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAllDefaults() {
+      if (!confirm("সব পরিবর্তন মুছে ডিফল্ট অবস্থায় ফিরিয়ে নিতে চান?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      storeData = structuredClone(DEFAULT_DATA);
+      await saveConfig();
+      initAll(); openAdminDashboard(); showToast("✅ ডিফল্ট রিসেট সম্পন্ন!");
+    }
+
+    function initAll() {
+      renderTexts();
+      applyMaintenanceState();
+      renderProducts();
+      populateProductDropdown();
+      renderWallets();
+    }
+
+    Object.assign(window, {
+      goHomePage,
+      openPaymentPage,
+      selectCardPkg,
+      selectWallet,
+      copyNumber,
+      showToast,
+      openSupportModal,
+      closeSupportModal,
+      sendSupportWhatsApp,
+      openAdminGate,
+      closeAdminGate,
+      verifyAdminPin,
+      closeAdminDashboard,
+      switchAdminTab,
+      saveGeneralSettings,
+      saveMaintenanceSettings,
+      adminAddWallet,
+      adminDeleteWallet,
+      savePaymentSettings,
+      saveNoticeSettings,
+      togglePackageStock,
+      adminAddPackage,
+      adminRemovePackage,
+      adminAddProduct,
+      adminDeleteProduct,
+      saveProductsSettings,
+      onDeliveryPanelChange,
+      updateDeliveryPreview,
+      copyDeliveryPack,
+      sendDeliveryToCustomerWA,
+      exportConfig,
+      importConfig,
+      resetAllDefaults
+    });
+
+    initAll();
+  </script>
+</body>
+</html>
